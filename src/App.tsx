@@ -1,35 +1,35 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Benefits from './components/Benefits';
-import Plans from './components/Plans';
-import HowItWorks from './components/HowItWorks';
-import Testimonials from './components/Testimonials';
-import Authority from './components/Authority';
-import FAQ from './components/FAQ';
-import FinalCTA from './components/FinalCTA';
-import Footer from './components/Footer';
+import Navbar from './components/locus/Navbar';
+import Hero from './components/locus/Hero';
+import Problem from './components/locus/Problem';
+import Method from './components/locus/Method';
+import Score from './components/locus/Score';
+import Benefits from './components/locus/Benefits';
+import HowItWorks from './components/locus/HowItWorks';
+import Plans from './components/locus/Plans';
+import Services from './components/locus/Services';
+import Proof from './components/locus/Proof';
+import Faq from './components/locus/Faq';
+import FinalCta from './components/locus/FinalCta';
+import LocalSeo from './components/locus/LocalSeo';
+import Footer from './components/locus/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white font-sans text-primary">
+    <div className="min-h-screen bg-white font-sans font-medium tabular-nums text-primary">
       <Navbar />
       <main>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Hero />
-          <Benefits />
-          <Plans />
-          <HowItWorks />
-          <Testimonials />
-          <Authority />
-          <FAQ />
-          <FinalCTA />
-        </motion.div>
+        <Hero />
+        <Problem />
+        <Method />
+        <Score />
+        <Benefits />
+        <HowItWorks />
+        <Plans />
+        <Services />
+        <Proof />
+        <Faq />
+        <FinalCta />
+        <LocalSeo />
       </main>
       <Footer />
     </div>

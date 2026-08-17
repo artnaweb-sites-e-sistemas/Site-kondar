@@ -18,6 +18,8 @@ export default {
           light: '#0FE978',
           dark: '#03A54C',
         },
+        surface: '#FAFAFA',
+        line: '#E8E8EC',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
