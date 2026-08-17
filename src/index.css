@@ -2,16 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-body, html, #root {
+html,
+body,
+#root {
   overflow-x: hidden;
+}
+
+body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 :focus-visible {
   outline: 2px solid #04D361;
   outline-offset: 2px;
-}
-
-.bg-accent {
-    --tw-bg-opacity: 1;
-    background-color: rgb(4 211 97 / var(--tw-bg-opacity));
 }

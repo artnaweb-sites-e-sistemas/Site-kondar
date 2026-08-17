@@ -20,6 +20,12 @@ export default {
         },
         surface: '#FAFAFA',
         line: '#E8E8EC',
+        scale: {
+          1: '#E8E8EC',
+          2: '#DADAE1',
+          3: '#C6C6D0',
+          4: '#A8A8B5',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

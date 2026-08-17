@@ -40,17 +40,16 @@ export default function Navbar() {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 ${
-        solid ? 'border-b border-line bg-white/95 backdrop-blur-sm' : 'bg-transparent'
+        solid ? 'border-b border-line bg-white/95' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-6xl items-center justify-between px-5 py-3 md:px-8">
         <a
           href="#inicio"
-          className="leading-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           onClick={close}
         >
-          <span className="block font-bold">{brand.name}</span>
-          <span className="block text-[11px] text-primary-light">{brand.product}</span>
+          {brand.name}
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
@@ -78,7 +77,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-primary lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-primary lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -92,21 +91,21 @@ export default function Navbar() {
         <div
           id="menu-mobile"
           className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white lg:hidden"
-          style={{ top: headerRef.current?.offsetHeight ?? 72 }}
+          style={{ top: headerRef.current?.offsetHeight ?? 56 }}
         >
           <nav className="divide-y divide-line px-5" aria-label="Mobile">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="block py-4 text-base font-medium text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex min-h-[44px] items-center py-4 text-base font-medium text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 onClick={close}
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <div className="px-5 pt-6 pb-8">
+          <div className="px-5 pb-8 pt-6">
             <a
               href={diagnosticoHref}
               target="_blank"

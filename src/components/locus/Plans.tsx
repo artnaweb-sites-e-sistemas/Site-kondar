@@ -6,14 +6,14 @@ import SectionHeader from './SectionHeader';
 
 export default function Plans() {
   return (
-    <Section id="planos" className="bg-white">
+    <Section id="planos" className="bg-white" spacing="lg">
       <SectionHeader title="Escolha o nível de gestão ideal para o seu negócio" />
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
         {plans.map((plan) => (
           <article
             key={plan.id}
-            className={`flex flex-col rounded-xl border p-6 ${
+            className={`flex min-w-0 flex-col rounded-[10px] border p-6 ${
               plan.recommended ? 'border-accent' : 'border-line'
             }`}
           >
@@ -24,14 +24,14 @@ export default function Plans() {
                 Recomendado
               </p>
             )}
-            <h3 className="text-xl font-bold">{plan.name}</h3>
-            <p className="mt-2 text-sm text-primary-light">{plan.summary}</p>
-            <p className="mt-3 text-sm">{plan.indication}</p>
+            <p className="text-xl font-bold">{plan.name}</p>
+            <p className="mt-2 text-sm text-primary-light">{plan.indication}</p>
             <div className="mt-6">
               <p className="text-xs text-primary-light">A partir de</p>
-              <p className="text-2xl font-bold tabular-nums">
-                R$ {plan.price}
-                <span className="text-sm font-medium">/mês</span>
+              <p className="text-[28px] font-bold tabular-nums">
+                R${'\u00a0'}
+                {plan.price}
+                <span className="text-sm font-medium text-primary-light">/mês</span>
               </p>
             </div>
             <p className="mt-6 text-sm font-semibold">Inclui</p>
@@ -55,24 +55,16 @@ export default function Plans() {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-2 md:items-end md:gap-x-10">
-        <div>
-          <h3 className="font-semibold">{setup.title}</h3>
-          <p className="mt-3 max-w-2xl text-sm text-primary-light md:text-base">
-            {setup.text}
-          </p>
-          <p className="mt-4 font-semibold tabular-nums">{setup.price}</p>
-        </div>
-        <div className="md:justify-self-end">
-          <a
-            href={waLink(waMessages.setup)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={btnSecondary}
-          >
-            {setup.cta}
-          </a>
-        </div>
+      <div className="mt-10 flex flex-col gap-4 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+        <p className="min-w-0 max-w-2xl text-sm text-primary-light">{setup.text}</p>
+        <a
+          href={waLink(waMessages.setup)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`shrink-0 ${btnSecondary}`}
+        >
+          {setup.cta}
+        </a>
       </div>
     </Section>
   );
